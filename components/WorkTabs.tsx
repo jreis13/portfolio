@@ -42,7 +42,7 @@ export function WorkTabs({ photographyImages, webImages, designImages }: WorkTab
   const medmarkProject: Project = {
     id: "medmark-website",
     title: "Medmark website redesign",
-    type: ["Web", " • Design"],
+    type: ["Web", "Design"],
     text: "Complete redesign and redevelopment of a nationwide healthcare provider's website using Next.js.",
     details: [
       "Rebuilt the website with reusable Next.js and TypeScript components.",
@@ -56,7 +56,7 @@ export function WorkTabs({ photographyImages, webImages, designImages }: WorkTab
   const cleanCraftProject: Project = {
     id: "clean-craft-website",
     title: "Clean Craft brand & website",
-    type: ["Web", " • Design"],
+    type: ["Web"],
     text: "Designed and developed a modern brand website for a new cleaning company entering the market.",
     details: [
       "Created the visual identity and website from concept to launch.",
@@ -70,7 +70,7 @@ export function WorkTabs({ photographyImages, webImages, designImages }: WorkTab
   const grapplProject: Project = {
     id: "grappl-website",
     title: "Grappl website",
-    type: ["Web", " • Design"],
+    type: ["Web", "Design"],
     text: "Designed and developed a platform that simplifies discovering grappling events across Ireland.",
     details: [
       "Designed and developed the platform from concept to deployment.",
@@ -255,7 +255,7 @@ const projects: Record<Tab, Project[]> = {
                 </span>
               </div>
 
-              <p className="eyebrow">{project.type}</p>
+              <p className="eyebrow">{project.type.join(" • ")}</p>
 
               <h3 className="mt-3 text-2xl font-medium tracking-[-0.03em]">
                 {project.title}
@@ -337,7 +337,7 @@ const projects: Record<Tab, Project[]> = {
 
                 <div className="flex items-center justify-between gap-6 border-t border-white/10 px-5 py-4 md:px-7">
                   <div>
-                    <p className="eyebrow">{selectedProject.type}</p>
+                    <p className="eyebrow">{selectedproject.type.join(" • ")}</p>
 
                     <h3
                       id="project-modal-title"
@@ -378,7 +378,7 @@ const projects: Record<Tab, Project[]> = {
               </div>
             ) : (
               <div className="max-h-[92vh] overflow-y-auto p-7 md:p-10">
-                <p className="eyebrow">{selectedProject.type}</p>
+                <p className="eyebrow">{selectedproject.type.join(" • ")}</p>
 
                 <h3
                   id="project-modal-title"

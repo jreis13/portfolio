@@ -67,7 +67,7 @@ export default function HomePage() {
   return (
     <main>
       <Navbar />
-      <Hero photographyImage={photographyImages[0]} designImage={designImages[0]} webImage={medmarkHomepage} />
+      <Hero photographyImage={photographyImages[0]} designImage={webImages[2]} webImage={medmarkHomepage} />
       <WorkTabs photographyImages={photographyImages} webImages={webImages} designImages={designImages} />
       <About />
       <Contact />
