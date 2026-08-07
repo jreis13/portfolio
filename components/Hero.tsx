@@ -14,7 +14,6 @@ export function Hero({
   return (
     <section className="container pt-28 pb-16">
       <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
-        {/* Left side */}
         <div>
           <p className="eyebrow mb-5">Web • Photography • Design</p>
 

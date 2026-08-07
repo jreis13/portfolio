@@ -28,7 +28,7 @@ import photo20 from "@/public/photos/P7100777_01.jpg";
 import medmarkHomepage from "@/public/photos/medmarkHomepage.png"
 import cleanCraftHomepage from "@/public/photos/cleanCraftHomepage.png"
 import curaHomepage from "@/public/photos/curaHomepage.png"
-import raisinHomepage from "@/public/photos/raisinHomepage.png"
+import grapplHomepage from "@/public/photos/grapplHomepage.png"
 
 const photographyImages = [
   photo1,
@@ -56,7 +56,7 @@ const photographyImages = [
 const webImages = [
   medmarkHomepage,
   cleanCraftHomepage,
-  raisinHomepage
+  grapplHomepage
 ]
 
 const designImages = [

@@ -4,14 +4,14 @@ import Image, { type StaticImageData } from "next/image";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 
-const tabs = ["Selected", "Photography / Video", "Web", "Design"] as const;
+const tabs = ["Selected", "Photography", "Web", "Design"] as const;
 
 type Tab = (typeof tabs)[number];
 
 type Project = {
   id: string;
   title: string;
-  type: string;
+  type: string[];
   text: string;
   details?: string[];
   thumbnail?: string | StaticImageData;
@@ -33,7 +33,7 @@ export function WorkTabs({ photographyImages, webImages, designImages }: WorkTab
   const bjjProject: Project = {
     id: "bjj-photography",
     title: "BJJ photography and content",
-    type: "Photography / Video",
+    type: "Photography",
     text: "Fast-paced BJJ photography, photo editing and social-first image selection.",
     thumbnail: photographyImages[0],
     isPhotography: true,
@@ -42,7 +42,7 @@ export function WorkTabs({ photographyImages, webImages, designImages }: WorkTab
   const medmarkProject: Project = {
     id: "medmark-website",
     title: "Medmark website redesign",
-    type: "Web",
+    type: ["Web", " • Design"],
     text: "Complete redesign and redevelopment of a nationwide healthcare provider's website using Next.js.",
     details: [
       "Rebuilt the website with reusable Next.js and TypeScript components.",
@@ -56,7 +56,7 @@ export function WorkTabs({ photographyImages, webImages, designImages }: WorkTab
   const cleanCraftProject: Project = {
     id: "clean-craft-website",
     title: "Clean Craft brand & website",
-    type: "Web",
+    type: ["Web", " • Design"],
     text: "Designed and developed a modern brand website for a new cleaning company entering the market.",
     details: [
       "Created the visual identity and website from concept to launch.",
@@ -67,24 +67,24 @@ export function WorkTabs({ photographyImages, webImages, designImages }: WorkTab
     website: "https://cleancraft.pt",
   };
 
-  const raisinProject: Project = {
-    id: "raisin-website",
-    title: "Raisin website redesign",
-    type: "Web",
-    text: "Concept redesign for the Raisin natural wine platform, focusing on a cleaner interface and improved user experience.",
+  const grapplProject: Project = {
+    id: "grappl-website",
+    title: "Grappl website",
+    type: ["Web", " • Design"],
+    text: "Designed and developed a platform that simplifies discovering grappling events across Ireland.",
     details: [
-      "Refreshed the visual identity with a cleaner, more premium aesthetic.",
-      "Improved page layouts, navigation and mobile responsiveness.",
-      "Built reusable components and a scalable frontend using Next.js.",
+      "Designed and developed the platform from concept to deployment.",
+      "Built an interactive event discovery experience with maps, filtering and search.",
+      "Developed a scalable frontend using Next.js with reusable components and responsive layouts.",
     ],
     thumbnail: webImages[2],
-    website: "https://raisin-wines.vercel.app",
+    website: "https://grappl.ie",
   };
 
   const curaProject: Project = {
     id: "cura-website",
     title: "Cura concept design",
-    type: "Design",
+    type: ["Design"],
     text: "Web design concept exploring healthcare, UI design and modern frontend development.",
     details: [
       "Designed the user interface and overall product experience.",
@@ -95,37 +95,33 @@ export function WorkTabs({ photographyImages, webImages, designImages }: WorkTab
     website: "https://cura-io.vercel.app",
   };
 
-  const projects: Record<Tab, Project[]> = {
-    Selected: [
-      bjjProject,
-      medmarkProject,
-      curaProject
-    ],
+  const allProjects: Project[] = [
+    bjjProject,
+    medmarkProject,
+    cleanCraftProject,
+    grapplProject,
+    curaProject,
+  ];
 
-    "Photography / Video": [
-      {
-        ...bjjProject,
-      },
-    ],
+const projects: Record<Tab, Project[]> = {
+  Selected: [
+    bjjProject,
+    medmarkProject,
+    grapplProject,
+  ],
 
-    Web: [
-      {
-        ...medmarkProject,
-      },
-      {
-        ...cleanCraftProject,
-      },
-      {
-        ...raisinProject,
-      },
-    ],
+  "Photography": allProjects.filter((p) =>
+    p.type.includes("Photography")
+  ),
 
-    Design: [
-      {
-        ...curaProject,
-      },
-    ],
-  };
+  Web: allProjects.filter((p) =>
+    p.type.includes("Web")
+  ),
+
+  Design: allProjects.filter((p) =>
+    p.type.includes("Design")
+  ),
+};
 
   const galleryOpen =
     selectedProject?.isPhotography === true && photographyImages.length > 0;
@@ -341,7 +337,7 @@ export function WorkTabs({ photographyImages, webImages, designImages }: WorkTab
 
                 <div className="flex items-center justify-between gap-6 border-t border-white/10 px-5 py-4 md:px-7">
                   <div>
-                    <p className="eyebrow">{selectedProject.type}</p>
+                    <p className="eyebrow">{selectedProject.type.join(" • ")}</p>
 
                     <h3
                       id="project-modal-title"
@@ -382,7 +378,7 @@ export function WorkTabs({ photographyImages, webImages, designImages }: WorkTab
               </div>
             ) : (
               <div className="max-h-[92vh] overflow-y-auto p-7 md:p-10">
-                <p className="eyebrow">{selectedProject.type}</p>
+                <p className="eyebrow">{selectedProject.type.join(" • ")}</p>
 
                 <h3
                   id="project-modal-title"
