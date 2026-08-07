@@ -337,7 +337,7 @@ const projects: Record<Tab, Project[]> = {
 
                 <div className="flex items-center justify-between gap-6 border-t border-white/10 px-5 py-4 md:px-7">
                   <div>
-                    <p className="eyebrow">{selectedProject.type.join(" • ")}</p>
+                    <p className="eyebrow">{selectedProject.type}</p>
 
                     <h3
                       id="project-modal-title"
@@ -378,7 +378,7 @@ const projects: Record<Tab, Project[]> = {
               </div>
             ) : (
               <div className="max-h-[92vh] overflow-y-auto p-7 md:p-10">
-                <p className="eyebrow">{selectedProject.type.join(" • ")}</p>
+                <p className="eyebrow">{selectedProject.type}</p>
 
                 <h3
                   id="project-modal-title"
