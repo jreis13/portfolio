@@ -33,7 +33,7 @@ export function WorkTabs({ photographyImages, webImages, designImages }: WorkTab
   const bjjProject: Project = {
     id: "bjj-photography",
     title: "BJJ photography and content",
-    type: "Photography",
+    type: ["Photography"],
     text: "Fast-paced BJJ photography, photo editing and social-first image selection.",
     thumbnail: photographyImages[0],
     isPhotography: true,
