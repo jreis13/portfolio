@@ -11,7 +11,7 @@ export function Navbar() {
 
   return (
     <header className="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-[rgba(13,13,11,0.82)] backdrop-blur-xl">
-      <nav className="container grid h-16 grid-cols-[1fr_auto_1fr] items-center text-sm">
+      <nav className="container flex h-16 items-center justify-between text-sm sm:grid sm:grid-cols-[1fr_auto_1fr]">
         <Link href="/" className="flex items-center gap-3">
           <Logo className="h-7 w-7" />
           <span className="text-sm font-medium tracking-tight">
